@@ -123,7 +123,6 @@
       v.play().catch(() => {});
     }
     slideNum.value = i + 1; slideNum.max = slides.length; totalEl.textContent = '/ ' + slides.length;
-    soundBtn.style.display = stage.querySelector('video[data-has-audio="1"]') ? '' : 'none';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     // warm the next slide's image
     [i + 1, i + 2].forEach(j => { if (slides[j]) { const p = new Image(); p.src = slides[j].image; } });
