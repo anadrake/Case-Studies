@@ -15,13 +15,24 @@
   #stage img.slide { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
   #stage video { position: absolute; object-fit: fill; background: transparent; }
   #stage video.full { inset: 0; width: 100%; height: 100%; }
-  #ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; justify-content: center;
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center;
     padding: 10px; opacity: 0; transition: opacity .25s; pointer-events: none; }
-  body.show-ui #ui { opacity: 1; pointer-events: auto; }
+  body.show-ui #ui, #ui:focus-within { opacity: 1; pointer-events: auto; }
+  #pager { grid-column: 2; display: flex; gap: 8px; align-items: center; }
+  #corner { grid-column: 3; justify-self: end; display: flex; gap: 8px; }
   #ui button { background: rgba(30,30,30,.85); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
     padding: 6px 12px; font: inherit; cursor: pointer; }
   #ui button:hover { background: rgba(60,60,60,.9); }
-  #count { background: rgba(30,30,30,.85); padding: 6px 10px; border-radius: 8px; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+  #corner button { padding: 6px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+  #corner svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #count { background: rgba(30,30,30,.85); padding: 4px 10px; border-radius: 8px; display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #slideNum { width: 3.2em; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 6px;
+    padding: 2px 4px; font: inherit; text-align: center; -moz-appearance: textfield; }
+  #slideNum::-webkit-outer-spin-button, #slideNum::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  #slideNum:focus { outline: none; border-color: rgba(255,255,255,.6); }
+  #goto { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(20,20,20,.92); color: #fff;
+    border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 10px 18px; font-size: 18px; font-variant-numeric: tabular-nums; }
+  #goto[hidden] { display: none; }
   #hint { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(30,30,30,.85); padding: 6px 12px;
     border-radius: 8px; transition: opacity .6s; pointer-events: none; }
   #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #888; }
@@ -34,20 +45,34 @@
 <div id="wrap"><div id="stage"></div></div>
 <div class="navzone" id="prevzone" aria-hidden="true"></div>
 <div class="navzone" id="nextzone" aria-hidden="true"></div>
-<div id="hint">Use ← → or click the sides to move through the slides</div>
+<div id="hint">Use ← → to move, or type a slide number and press Enter</div>
+<div id="goto" role="status" aria-live="polite" hidden>Go to slide: <span id="gotoNum"></span></div>
 <div id="ui">
-  <button id="prev" aria-label="Previous slide">←</button>
-  <span id="count">1 / 1</span>
-  <button id="next" aria-label="Next slide">→</button>
-  <button id="sound" aria-label="Toggle sound">🔇 Sound off</button>
-  <button id="fs" aria-label="Full screen">⛶ Full screen</button>
+  <div id="pager">
+    <button id="prev" aria-label="Previous slide">←</button>
+    <span id="count"><input id="slideNum" type="number" inputmode="numeric" min="1" value="1" aria-label="Slide number"><span id="total">/ 1</span></span>
+    <button id="next" aria-label="Next slide">→</button>
+  </div>
+  <div id="corner">
+    <button id="sound" aria-label="Sound off" title="Sound off"></button>
+    <button id="fs" aria-label="Full screen" title="Full screen"></button>
+  </div>
 </div>
 <script>
 (async function () {
   const W = 1920, H = 1080;
   const stage = document.getElementById('stage');
-  const count = document.getElementById('count');
+  const slideNum = document.getElementById('slideNum');
+  const totalEl = document.getElementById('total');
   const soundBtn = document.getElementById('sound');
+  const fsBtn = document.getElementById('fs');
+  const gotoBox = document.getElementById('goto'), gotoNum = document.getElementById('gotoNum');
+  const ICONS = {
+    muted: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>',
+    collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3"/></svg>'
+  };
   let slides = [], cur = 0, soundOn = false, uiTimer;
 
   const data = await fetch('assets.json').then(r => r.json());
@@ -71,7 +96,7 @@
     for (const m of videosFor(s)) {
       if (m.youtube) {
         const f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?rel=0&playsinline=1';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?rel=0&playsinline=1&mute=1';
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
         Object.assign(f.style, { position: 'absolute', border: '0', left: pct(m.x, W), top: pct(m.y, H), width: pct(m.w, W), height: pct(m.h, H), zIndex: 2 });
         stage.appendChild(f);
@@ -97,17 +122,30 @@
       stage.appendChild(v);
       v.play().catch(() => {});
     }
-    count.textContent = (i + 1) + ' / ' + slides.length;
+    slideNum.value = i + 1; slideNum.max = slides.length; totalEl.textContent = '/ ' + slides.length;
     soundBtn.style.display = stage.querySelector('video[data-has-audio="1"]') ? '' : 'none';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     // warm the next slide's image
     [i + 1, i + 2].forEach(j => { if (slides[j]) { const p = new Image(); p.src = slides[j].image; } });
   }
 
-  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); if (i !== cur || !stage.firstChild) { cur = i; render(cur); } }
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); if (i !== cur || !stage.firstChild) { cur = i; render(cur); } else slideNum.value = cur + 1; }
   const next = () => go(cur + 1), prev = () => go(cur - 1);
 
+  let gotoBuf = '', gotoTimer;
+  function closeGoto() { gotoBuf = ''; gotoBox.hidden = true; clearTimeout(gotoTimer); }
+  function showGoto() { gotoNum.textContent = gotoBuf; gotoBox.hidden = false; clearTimeout(gotoTimer); gotoTimer = setTimeout(closeGoto, 3000); }
+
   document.addEventListener('keydown', e => {
+    if (e.target === slideNum || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); if (gotoBuf.length < 4) gotoBuf += e.key; showGoto(); return; }
+    if (!gotoBox.hidden) {
+      e.preventDefault();
+      if (e.key === 'Enter') { const n = parseInt(gotoBuf, 10); closeGoto(); if (n) go(n - 1); }
+      else if (e.key === 'Escape') closeGoto();
+      else if (e.key === 'Backspace') { gotoBuf = gotoBuf.slice(0, -1); gotoBuf ? showGoto() : closeGoto(); }
+      return;
+    }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') go(0);
@@ -118,9 +156,22 @@
   document.getElementById('prev').onclick = prev;
   document.getElementById('nextzone').onclick = next;
   document.getElementById('prevzone').onclick = prev;
+  function setSoundIcon() {
+    const label = soundOn ? 'Sound on' : 'Sound off';
+    soundBtn.innerHTML = soundOn ? ICONS.sound : ICONS.muted; soundBtn.title = label; soundBtn.setAttribute('aria-label', label);
+  }
+  function setFsIcon() { fsBtn.innerHTML = document.fullscreenElement ? ICONS.collapse : ICONS.expand; }
+  setSoundIcon(); setFsIcon();
+  document.addEventListener('fullscreenchange', setFsIcon);
+  slideNum.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); slideNum.blur(); }
+    else if (e.key === 'Escape') { slideNum.value = cur + 1; slideNum.blur(); }
+  });
+  slideNum.addEventListener('change', () => { const n = parseInt(slideNum.value, 10); if (n) go(n - 1); else slideNum.value = cur + 1; });
+  slideNum.addEventListener('blur', () => { const n = parseInt(slideNum.value, 10); if (n && n - 1 !== cur) go(n - 1); else slideNum.value = cur + 1; });
   soundBtn.onclick = () => {
     soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+    setSoundIcon();
     stage.querySelectorAll('video').forEach(v => { if (v.dataset.hasAudio === '1') { v.muted = !soundOn; v.play().catch(() => {}); } });
   };
   function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
