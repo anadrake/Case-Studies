@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anastasiya Drake · Case Studies</title>
+<meta name="description" content="Case studies by Anastasiya Drake">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #eee;
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; aspect-ratio: 16 / 9; width: min(100vw, calc(100vh * 16 / 9)); background: #000; overflow: hidden; }
+  #stage img.slide { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  #stage video { position: absolute; object-fit: fill; background: transparent; }
+  #stage video.full { inset: 0; width: 100%; height: 100%; }
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; justify-content: center;
+    padding: 10px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  body.show-ui #ui { opacity: 1; pointer-events: auto; }
+  #ui button { background: rgba(30,30,30,.85); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
+    padding: 6px 12px; font: inherit; cursor: pointer; }
+  #ui button:hover { background: rgba(60,60,60,.9); }
+  #count { background: rgba(30,30,30,.85); padding: 6px 10px; border-radius: 8px; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+  #hint { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(30,30,30,.85); padding: 6px 12px;
+    border-radius: 8px; transition: opacity .6s; pointer-events: none; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #888; }
+  .navzone { position: fixed; top: 0; bottom: 60px; width: 30%; z-index: 1; cursor: pointer; }
+  #prevzone { left: 0; } #nextzone { right: 0; }
+</style>
+</head>
+<body>
+<div id="loading">Loading…</div>
+<div id="wrap"><div id="stage"></div></div>
+<div class="navzone" id="prevzone" aria-hidden="true"></div>
+<div class="navzone" id="nextzone" aria-hidden="true"></div>
+<div id="hint">Use ← → or click the sides to move through the slides</div>
+<div id="ui">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count">1 / 1</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="sound" aria-label="Toggle sound">🔇 Sound off</button>
+  <button id="fs" aria-label="Full screen">⛶ Full screen</button>
+</div>
+<script>
+(async function () {
+  const W = 1920, H = 1080;
+  const stage = document.getElementById('stage');
+  const count = document.getElementById('count');
+  const soundBtn = document.getElementById('sound');
+  let slides = [], cur = 0, soundOn = false, uiTimer;
+
+  const data = await fetch('assets.json').then(r => r.json());
+  slides = data.slides;
+  document.getElementById('loading').remove();
+
+  const pct = (v, total) => (v / total * 100) + '%';
+
+  function videosFor(s) {
+    if (s.full_movie) return [{ src: s.full_movie, full: true, loop: true, muted: !!s.full_movie_muted }];
+    return (s.movies || []).filter(m => (m.src || m.youtube) && !m.replaced_by_full);
+  }
+
+  function render(i) {
+    stage.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    stage.innerHTML = '';
+    const s = slides[i];
+    const img = new Image();
+    img.className = 'slide'; img.alt = 'Slide ' + (i + 1); img.src = s.image; img.decoding = 'async';
+    stage.appendChild(img);
+    for (const m of videosFor(s)) {
+      if (m.youtube) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?rel=0&playsinline=1';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        Object.assign(f.style, { position: 'absolute', border: '0', left: pct(m.x, W), top: pct(m.y, H), width: pct(m.w, W), height: pct(m.h, H), zIndex: 2 });
+        stage.appendChild(f);
+        continue;
+      }
+      const v = document.createElement('video');
+      v.playsInline = true; v.preload = 'auto'; v.loop = m.loop !== false && m.loop !== 'None';
+      v.muted = m.muted || !soundOn; v.dataset.hasAudio = m.muted ? '0' : '1';
+      if (m.poster) v.poster = m.poster;
+      if (m.full) v.className = 'full';
+      else Object.assign(v.style, { left: pct(m.x, W), top: pct(m.y, H), width: pct(m.w, W), height: pct(m.h, H) });
+      // honour Keynote trim points
+      const start = +m.start || 0, end = +m.end || 0;
+      if (start > 0 || end > 0) {
+        v.loop = false;
+        const loop = m.loop !== false && m.loop !== 'None';
+        v.addEventListener('loadedmetadata', () => { if (start > 0) v.currentTime = start; });
+        const atEnd = () => { if (loop) { v.currentTime = start; v.play().catch(() => {}); } else v.pause(); };
+        v.addEventListener('timeupdate', () => { if (end > start && v.currentTime >= end - 0.05) atEnd(); });
+        v.addEventListener('ended', () => { if (loop) atEnd(); });
+      }
+      v.src = m.src;
+      stage.appendChild(v);
+      v.play().catch(() => {});
+    }
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    soundBtn.style.display = stage.querySelector('video[data-has-audio="1"]') ? '' : 'none';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+    // warm the next slide's image
+    [i + 1, i + 2].forEach(j => { if (slides[j]) { const p = new Image(); p.src = slides[j].image; } });
+  }
+
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); if (i !== cur || !stage.firstChild) { cur = i; render(cur); } }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f') toggleFs();
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('nextzone').onclick = next;
+  document.getElementById('prevzone').onclick = prev;
+  soundBtn.onclick = () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+    stage.querySelectorAll('video').forEach(v => { if (v.dataset.hasAudio === '1') { v.muted = !soundOn; v.play().catch(() => {}); } });
+  };
+  function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  document.getElementById('fs').onclick = toggleFs;
+
+  let tx = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); tx = null; });
+
+  function poke() { document.body.classList.add('show-ui'); clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove('show-ui'), 2500); }
+  document.addEventListener('mousemove', poke); document.addEventListener('touchstart', poke, { passive: true });
+  setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 4000);
+  window.addEventListener('hashchange', () => go((parseInt(location.hash.slice(1)) || 1) - 1));
+
+  cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  render(cur); poke();
+})();
+</script>
+</body>
+</html>
