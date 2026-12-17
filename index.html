@@ -87,6 +87,8 @@
   }
 
   function render(i) {
+    // give keys back to the page if the YouTube embed (slide 99) had focus
+    if (document.activeElement && document.activeElement.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
     stage.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
     stage.innerHTML = '';
     const s = slides[i];
@@ -135,6 +137,23 @@
   function closeGoto() { gotoBuf = ''; gotoBox.hidden = true; clearTimeout(gotoTimer); }
   function showGoto() { gotoNum.textContent = gotoBuf; gotoBox.hidden = false; clearTimeout(gotoTimer); gotoTimer = setTimeout(closeGoto, 3000); }
 
+  // Arrow / Page keys always change slides, wherever focus is on the page (capture phase, so
+  // buttons, videos and the number box can't swallow them). While the YouTube player itself
+  // has focus the browser sends keys to it instead, so after a click into the player we take
+  // focus back (the click still plays/pauses it); clicking outside it also restores arrows.
+  window.addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement && document.activeElement.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
+  }, 0));
+  const NAV = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
+  window.addEventListener('keydown', e => {
+    if (!(e.key in NAV) || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!gotoBox.hidden) closeGoto();
+    if (document.activeElement === slideNum) { slideNum.value = cur + 1; slideNum.blur(); }
+    else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    NAV[e.key] > 0 ? next() : prev();
+  }, true);
+
   document.addEventListener('keydown', e => {
     if (e.target === slideNum || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^[0-9]$/.test(e.key)) { e.preventDefault(); if (gotoBuf.length < 4) gotoBuf += e.key; showGoto(); return; }
@@ -145,8 +164,8 @@
       else if (e.key === 'Backspace') { gotoBuf = gotoBuf.slice(0, -1); gotoBuf ? showGoto() : closeGoto(); }
       return;
     }
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    if ([' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); prev(); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
     else if (e.key === 'f') toggleFs();
@@ -175,6 +194,9 @@
   };
   function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
   document.getElementById('fs').onclick = toggleFs;
+  // after clicking a control, drop its focus so the page keeps the keyboard
+  document.getElementById('corner').addEventListener('click', () => document.activeElement.blur());
+  ['prev', 'next'].forEach(id => document.getElementById(id).addEventListener('click', () => document.activeElement.blur()));
 
   let tx = null;
   document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
