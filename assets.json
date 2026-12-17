@@ -18,20 +18,7 @@
   {
    "n": 4,
    "image": "slides/004.jpg",
-   "movies": [
-    {
-     "src": "media/12-1-20-20-54-00-34736.mp4",
-     "poster": "media/posters/12-1-20-20-54-00-34736.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": true,
-     "start": 0.0,
-     "end": 86.0
-    }
-   ]
+   "movies": []
   },
   {
    "n": 5,
@@ -51,23 +38,36 @@
   {
    "n": 8,
    "image": "slides/008.jpg",
-   "movies": []
+   "movies": [
+    {
+     "src": "media/modela-34693.mp4",
+     "poster": "media/posters/modela-34693.jpg",
+     "x": -7.3272095,
+     "y": -23.11161,
+     "w": 1934.6544,
+     "h": 1182.2135,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 35.483334
+    }
+   ]
   },
   {
    "n": 9,
    "image": "slides/009.jpg",
    "movies": [
     {
-     "src": "media/ghprotoa-34684.mp4",
-     "poster": "media/posters/ghprotoa-34684.jpg",
-     "x": -4.5441895,
-     "y": -2.84524,
-     "w": 1929.0884,
-     "h": 1205.811,
+     "src": "media/ice-video-20171110-114744-34706.mp4",
+     "poster": "media/posters/ice-video-20171110-114744-34706.jpg",
+     "x": -1.7756065e-07,
+     "y": 1.4848763,
+     "w": 1920.0,
+     "h": 1077.0303,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 26.321278
+     "end": 10.733334
     }
    ]
   },
@@ -76,16 +76,16 @@
    "image": "slides/010.jpg",
    "movies": [
     {
-     "src": "media/ghprotob-34695.mp4",
-     "poster": "media/posters/ghprotob-34695.jpg",
-     "x": -8.996402,
-     "y": 4.230128e-08,
-     "w": 1937.9928,
-     "h": 1211.377,
+     "src": "media/model-b-full-34733.mp4",
+     "poster": "media/posters/model-b-full-34733.jpg",
+     "x": -6.030151,
+     "y": -3.3707867,
+     "w": 1944.1208,
+     "h": 1086.7416,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 40.216667
+     "end": 90.32017
     }
    ]
   },
@@ -94,31 +94,8 @@
    "image": "slides/011.jpg",
    "movies": [
     {
-     "src": "media/ghprotoc-34688.mp4",
-     "poster": "media/posters/ghprotoc-34688.jpg",
-     "x": -5.570801,
-     "y": -2.1880307,
-     "w": 1931.1416,
-     "h": 1207.0945,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 34.26791
-    }
-   ]
-  },
-  {
-   "n": 12,
-   "image": "slides/012.jpg",
-   "movies": []
-  },
-  {
-   "n": 13,
-   "image": "slides/013.jpg",
-   "movies": [
-    {
-     "src": "media/gh-post-purchase-v1-34943.mp4",
-     "poster": "media/posters/gh-post-purchase-v1-34943.jpg",
+     "src": "media/conceptb-3-34708.mp4",
+     "poster": "media/posters/conceptb-3-34708.jpg",
      "x": 0.0,
      "y": 0.0,
      "w": 1920.0,
@@ -126,7 +103,43 @@
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 20.116667
+     "end": 5.633333
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "image": "slides/012.jpg",
+   "movies": [
+    {
+     "src": "media/model-c-full-34735.mp4",
+     "poster": "media/posters/model-c-full-34735.jpg",
+     "x": 0.17647079,
+     "y": -1.1263428,
+     "w": 1919.6471,
+     "h": 1081.1263,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 85.55867
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "image": "slides/013.jpg",
+   "movies": [
+    {
+     "src": "media/concept-c-2-a-34721.mp4",
+     "poster": "media/posters/concept-c-2-a-34721.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 19.466667
     }
    ]
   },
@@ -135,16 +148,16 @@
    "image": "slides/014.jpg",
    "movies": [
     {
-     "src": "media/pxg4-gamehub-7-34714.mp4",
-     "poster": "media/posters/pxg4-gamehub-7-34714.jpg",
-     "x": -11.786072,
-     "y": -6.6296387,
-     "w": 1943.5721,
-     "h": 1093.2593,
+     "src": "media/ice-video-20171129-084607-34718.mp4",
+     "poster": "media/posters/ice-video-20171129-084607-34718.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 10.966666
+     "end": 12.4
     }
    ]
   },
@@ -153,16 +166,16 @@
    "image": "slides/015.jpg",
    "movies": [
     {
-     "src": "media/pxg4-game-hub-post-purchase-menu-hybrid-34724.mp4",
-     "poster": "media/posters/pxg4-game-hub-post-purchase-menu-hybrid-34724.jpg",
-     "x": 0.0,
+     "src": "media/organic3-converted-34707.mp4",
+     "poster": "media/posters/organic3-converted-34707.jpg",
+     "x": -2.220446e-14,
      "y": 0.0,
      "w": 1920.0,
      "h": 1080.0,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 24.216667
+     "end": 5.5333333
     }
    ]
   },
@@ -179,15 +192,10 @@
   {
    "n": 18,
    "image": "slides/018.jpg",
-   "movies": []
-  },
-  {
-   "n": 19,
-   "image": "slides/019.jpg",
    "movies": [
     {
-     "src": "media/gamehubprimaryflowpeeking-34723.mp4",
-     "poster": "media/posters/gamehubprimaryflowpeeking-34723.jpg",
+     "src": "media/conceptb-34717.mp4",
+     "poster": "media/posters/conceptb-34717.jpg",
      "x": 0.0,
      "y": 0.0,
      "w": 1920.0,
@@ -195,18 +203,18 @@
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 22.616667
+     "end": 11.533334
     }
    ]
   },
   {
-   "n": 20,
-   "image": "slides/020.jpg",
+   "n": 19,
+   "image": "slides/019.jpg",
    "movies": []
   },
   {
-   "n": 21,
-   "image": "slides/021.jpg",
+   "n": 20,
+   "image": "slides/020.jpg",
    "movies": [
     {
      "src": "media/12-1-20-20-54-00-34736.mp4",
@@ -221,6 +229,11 @@
      "end": 86.0
     }
    ]
+  },
+  {
+   "n": 21,
+   "image": "slides/021.jpg",
+   "movies": []
   },
   {
    "n": 22,
@@ -240,51 +253,77 @@
   {
    "n": 25,
    "image": "slides/025.jpg",
-   "movies": []
+   "movies": [
+    {
+     "src": "media/ghprotoa-34684.mp4",
+     "poster": "media/posters/ghprotoa-34684.jpg",
+     "x": -4.5441895,
+     "y": -2.84524,
+     "w": 1929.0884,
+     "h": 1205.811,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 26.321278
+    }
+   ]
   },
   {
    "n": 26,
    "image": "slides/026.jpg",
-   "movies": []
+   "movies": [
+    {
+     "src": "media/ghprotob-34695.mp4",
+     "poster": "media/posters/ghprotob-34695.jpg",
+     "x": -8.996402,
+     "y": 4.230128e-08,
+     "w": 1937.9928,
+     "h": 1211.377,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 40.216667
+    }
+   ]
   },
   {
    "n": 27,
    "image": "slides/027.jpg",
-   "movies": []
+   "movies": [
+    {
+     "src": "media/ghprotoc-34688.mp4",
+     "poster": "media/posters/ghprotoc-34688.jpg",
+     "x": -5.570801,
+     "y": -2.1880307,
+     "w": 1931.1416,
+     "h": 1207.0945,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 34.26791
+    }
+   ]
   },
   {
    "n": 28,
    "image": "slides/028.jpg",
-   "movies": [
-    {
-     "src": "media/craftshort2-34686.mp4",
-     "poster": "media/posters/craftshort2-34686.jpg",
-     "x": -1.7023761,
-     "y": -1.7966936,
-     "w": 1928.7767,
-     "h": 1205.6162,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 35.875168
-    }
-   ]
+   "movies": []
   },
   {
    "n": 29,
    "image": "slides/029.jpg",
    "movies": [
     {
-     "src": "media/questshort-34677.mp4",
-     "poster": "media/posters/questshort-34677.jpg",
-     "x": -7.381552,
-     "y": -3.484375,
-     "w": 1934.7631,
-     "h": 1209.3582,
+     "src": "media/gh-post-purchase-v1-34943.mp4",
+     "poster": "media/posters/gh-post-purchase-v1-34943.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 18.6895
+     "end": 20.116667
     }
    ]
   },
@@ -293,16 +332,16 @@
    "image": "slides/030.jpg",
    "movies": [
     {
-     "src": "media/raidshort-34690.mp4",
-     "poster": "media/posters/raidshort-34690.jpg",
-     "x": -4.626726,
-     "y": -3.4843752,
-     "w": 1932.6073,
-     "h": 1208.0106,
+     "src": "media/pxg4-gamehub-7-34714.mp4",
+     "poster": "media/posters/pxg4-gamehub-7-34714.jpg",
+     "x": -11.786072,
+     "y": -6.6296387,
+     "w": 1943.5721,
+     "h": 1093.2593,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 42.666664
+     "end": 10.966666
     }
    ]
   },
@@ -311,16 +350,16 @@
    "image": "slides/031.jpg",
    "movies": [
     {
-     "src": "media/store-home-2-34722.mp4",
-     "poster": "media/posters/store-home-2-34722.jpg",
-     "x": -10.457421,
-     "y": -6.009033,
-     "w": 1940.9148,
-     "h": 1092.0181,
+     "src": "media/pxg4-game-hub-post-purchase-menu-hybrid-34724.mp4",
+     "poster": "media/posters/pxg4-game-hub-post-purchase-menu-hybrid-34724.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 20.0
+     "end": 24.216667
     }
    ]
   },
@@ -337,28 +376,15 @@
   {
    "n": 34,
    "image": "slides/034.jpg",
-   "movies": [
-    {
-     "src": "media/sidenav-34699.mp4",
-     "poster": "media/posters/sidenav-34699.jpg",
-     "x": -10.849487,
-     "y": -13.914917,
-     "w": 1941.699,
-     "h": 1093.9149,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 77.111664
-    }
-   ]
+   "movies": []
   },
   {
    "n": 35,
    "image": "slides/035.jpg",
    "movies": [
     {
-     "src": "media/conceptb-34717.mp4",
-     "poster": "media/posters/conceptb-34717.jpg",
+     "src": "media/gamehubprimaryflowpeeking-34723.mp4",
+     "poster": "media/posters/gamehubprimaryflowpeeking-34723.jpg",
      "x": 0.0,
      "y": 0.0,
      "w": 1920.0,
@@ -366,63 +392,37 @@
      "loop": true,
      "muted": false,
      "start": 0.0,
-     "end": 11.533334
+     "end": 22.616667
     }
    ]
   },
   {
    "n": 36,
    "image": "slides/036.jpg",
-   "movies": [
-    {
-     "src": "media/pxg4-store-animations-draft-scroll-nav2-34716.mp4",
-     "poster": "media/posters/pxg4-store-animations-draft-scroll-nav2-34716.jpg",
-     "x": 0.0,
-     "y": 0.5,
-     "w": 1920.0,
-     "h": 1079.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 11.6
-    }
-   ]
+   "movies": []
   },
   {
    "n": 37,
    "image": "slides/037.jpg",
    "movies": [
     {
-     "src": "media/pxg4-store-animations-beta-spec-tile-32111.mp4",
-     "poster": "media/posters/pxg4-store-animations-beta-spec-tile-32111.jpg",
+     "src": "media/12-1-20-20-54-00-34736.mp4",
+     "poster": "media/posters/12-1-20-20-54-00-34736.jpg",
      "x": 0.0,
      "y": 0.0,
      "w": 1920.0,
      "h": 1080.0,
      "loop": true,
-     "muted": false,
+     "muted": true,
      "start": 0.0,
-     "end": 5.5
+     "end": 86.0
     }
    ]
   },
   {
    "n": 38,
    "image": "slides/038.jpg",
-   "movies": [
-    {
-     "src": "media/cardcheckout-34710.mp4",
-     "poster": "media/posters/cardcheckout-34710.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 8.066667
-    }
-   ]
+   "movies": []
   },
   {
    "n": 39,
@@ -442,6 +442,203 @@
   {
    "n": 42,
    "image": "slides/042.jpg",
+   "movies": []
+  },
+  {
+   "n": 43,
+   "image": "slides/043.jpg",
+   "movies": []
+  },
+  {
+   "n": 44,
+   "image": "slides/044.jpg",
+   "movies": [
+    {
+     "src": "media/craftshort2-34686.mp4",
+     "poster": "media/posters/craftshort2-34686.jpg",
+     "x": -1.7023761,
+     "y": -1.7966936,
+     "w": 1928.7767,
+     "h": 1205.6162,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 35.875168
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "image": "slides/045.jpg",
+   "movies": [
+    {
+     "src": "media/questshort-34677.mp4",
+     "poster": "media/posters/questshort-34677.jpg",
+     "x": -7.381552,
+     "y": -3.484375,
+     "w": 1934.7631,
+     "h": 1209.3582,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 18.6895
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "image": "slides/046.jpg",
+   "movies": [
+    {
+     "src": "media/raidshort-34690.mp4",
+     "poster": "media/posters/raidshort-34690.jpg",
+     "x": -4.626726,
+     "y": -3.4843752,
+     "w": 1932.6073,
+     "h": 1208.0106,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 42.666664
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "image": "slides/047.jpg",
+   "movies": [
+    {
+     "src": "media/store-home-2-34722.mp4",
+     "poster": "media/posters/store-home-2-34722.jpg",
+     "x": -10.457421,
+     "y": -6.009033,
+     "w": 1940.9148,
+     "h": 1092.0181,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 20.0
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "image": "slides/048.jpg",
+   "movies": []
+  },
+  {
+   "n": 49,
+   "image": "slides/049.jpg",
+   "movies": []
+  },
+  {
+   "n": 50,
+   "image": "slides/050.jpg",
+   "movies": [
+    {
+     "src": "media/sidenav-34699.mp4",
+     "poster": "media/posters/sidenav-34699.jpg",
+     "x": -10.849487,
+     "y": -13.914917,
+     "w": 1941.699,
+     "h": 1093.9149,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 77.111664
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "image": "slides/051.jpg",
+   "movies": [
+    {
+     "src": "media/conceptb-34717.mp4",
+     "poster": "media/posters/conceptb-34717.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 11.533334
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "image": "slides/052.jpg",
+   "movies": [
+    {
+     "src": "media/pxg4-store-animations-draft-scroll-nav2-34716.mp4",
+     "poster": "media/posters/pxg4-store-animations-draft-scroll-nav2-34716.jpg",
+     "x": 0.0,
+     "y": 0.5,
+     "w": 1920.0,
+     "h": 1079.0,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 11.6
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "image": "slides/053.jpg",
+   "movies": [
+    {
+     "src": "media/pxg4-store-animations-beta-spec-tile-32111.mp4",
+     "poster": "media/posters/pxg4-store-animations-beta-spec-tile-32111.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 5.5
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "image": "slides/054.jpg",
+   "movies": [
+    {
+     "src": "media/cardcheckout-34710.mp4",
+     "poster": "media/posters/cardcheckout-34710.jpg",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1920.0,
+     "h": 1080.0,
+     "loop": true,
+     "muted": false,
+     "start": 0.0,
+     "end": 8.066667
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "image": "slides/055.jpg",
+   "movies": []
+  },
+  {
+   "n": 56,
+   "image": "slides/056.jpg",
+   "movies": []
+  },
+  {
+   "n": 57,
+   "image": "slides/057.jpg",
+   "movies": []
+  },
+  {
+   "n": 58,
+   "image": "slides/058.jpg",
    "movies": [
     {
      "src": "media/launch-intro-34703.mp4",
@@ -458,8 +655,8 @@
    ]
   },
   {
-   "n": 43,
-   "image": "slides/043.jpg",
+   "n": 59,
+   "image": "slides/059.jpg",
    "movies": [
     {
      "src": "media/media2-34732.mp4",
@@ -476,8 +673,8 @@
    ]
   },
   {
-   "n": 44,
-   "image": "slides/044.jpg",
+   "n": 60,
+   "image": "slides/060.jpg",
    "movies": [
     {
      "src": "media/launch-intro-34703.mp4",
@@ -494,8 +691,8 @@
    ]
   },
   {
-   "n": 45,
-   "image": "slides/045.jpg",
+   "n": 61,
+   "image": "slides/061.jpg",
    "movies": [
     {
      "src": "media/search-34734.mp4",
@@ -512,206 +709,9 @@
    ]
   },
   {
-   "n": 46,
-   "image": "slides/046.jpg",
-   "movies": []
-  },
-  {
-   "n": 47,
-   "image": "slides/047.jpg",
-   "movies": []
-  },
-  {
-   "n": 48,
-   "image": "slides/048.jpg",
-   "movies": []
-  },
-  {
-   "n": 49,
-   "image": "slides/049.jpg",
-   "movies": []
-  },
-  {
-   "n": 50,
-   "image": "slides/050.jpg",
-   "movies": []
-  },
-  {
-   "n": 51,
-   "image": "slides/051.jpg",
-   "movies": []
-  },
-  {
-   "n": 52,
-   "image": "slides/052.jpg",
-   "movies": [
-    {
-     "src": "media/modela-34693.mp4",
-     "poster": "media/posters/modela-34693.jpg",
-     "x": -7.3272095,
-     "y": -23.11161,
-     "w": 1934.6544,
-     "h": 1182.2135,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 35.483334
-    }
-   ]
-  },
-  {
-   "n": 53,
-   "image": "slides/053.jpg",
-   "movies": [
-    {
-     "src": "media/ice-video-20171110-114744-34706.mp4",
-     "poster": "media/posters/ice-video-20171110-114744-34706.jpg",
-     "x": -1.7756065e-07,
-     "y": 1.4848763,
-     "w": 1920.0,
-     "h": 1077.0303,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 10.733334
-    }
-   ]
-  },
-  {
-   "n": 54,
-   "image": "slides/054.jpg",
-   "movies": [
-    {
-     "src": "media/model-b-full-34733.mp4",
-     "poster": "media/posters/model-b-full-34733.jpg",
-     "x": -6.030151,
-     "y": -3.3707867,
-     "w": 1944.1208,
-     "h": 1086.7416,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 90.32017
-    }
-   ]
-  },
-  {
-   "n": 55,
-   "image": "slides/055.jpg",
-   "movies": [
-    {
-     "src": "media/conceptb-3-34708.mp4",
-     "poster": "media/posters/conceptb-3-34708.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 5.633333
-    }
-   ]
-  },
-  {
-   "n": 56,
-   "image": "slides/056.jpg",
-   "movies": [
-    {
-     "src": "media/model-c-full-34735.mp4",
-     "poster": "media/posters/model-c-full-34735.jpg",
-     "x": 0.17647079,
-     "y": -1.1263428,
-     "w": 1919.6471,
-     "h": 1081.1263,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 85.55867
-    }
-   ]
-  },
-  {
-   "n": 57,
-   "image": "slides/057.jpg",
-   "movies": [
-    {
-     "src": "media/concept-c-2-a-34721.mp4",
-     "poster": "media/posters/concept-c-2-a-34721.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 19.466667
-    }
-   ]
-  },
-  {
-   "n": 58,
-   "image": "slides/058.jpg",
-   "movies": [
-    {
-     "src": "media/ice-video-20171129-084607-34718.mp4",
-     "poster": "media/posters/ice-video-20171129-084607-34718.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 12.4
-    }
-   ]
-  },
-  {
-   "n": 59,
-   "image": "slides/059.jpg",
-   "movies": [
-    {
-     "src": "media/organic3-converted-34707.mp4",
-     "poster": "media/posters/organic3-converted-34707.jpg",
-     "x": -2.220446e-14,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 5.5333333
-    }
-   ]
-  },
-  {
-   "n": 60,
-   "image": "slides/060.jpg",
-   "movies": []
-  },
-  {
-   "n": 61,
-   "image": "slides/061.jpg",
-   "movies": []
-  },
-  {
    "n": 62,
    "image": "slides/062.jpg",
-   "movies": [
-    {
-     "src": "media/conceptb-34717.mp4",
-     "poster": "media/posters/conceptb-34717.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 11.533334
-    }
-   ]
+   "movies": []
   },
   {
    "n": 63,
