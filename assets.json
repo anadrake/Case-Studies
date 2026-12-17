@@ -996,20 +996,9 @@
   {
    "n": 90,
    "image": "slides/090.jpg",
-   "movies": [
-    {
-     "src": "media/altimeters-reticles-ramp-34715.mp4",
-     "poster": "media/posters/altimeters-reticles-ramp-34715.jpg",
-     "x": 0.0,
-     "y": 0.0,
-     "w": 1920.0,
-     "h": 1080.0,
-     "loop": true,
-     "muted": false,
-     "start": 0.0,
-     "end": 11.4
-    }
-   ]
+   "movies": [],
+   "full_movie": "media/slide-90-full.mp4",
+   "full_movie_muted": false
   },
   {
    "n": 91,
